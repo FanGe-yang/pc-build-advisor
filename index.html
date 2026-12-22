@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智选科技 · 智能推荐 & DIY 装机</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2322D3EE'/><stop offset='1' stop-color='%23818CF8'/></linearGradient></defs><rect width='100' height='100' rx='26' fill='%23091023'/><circle cx='50' cy='50' r='26' fill='none' stroke='url(%23g)' stroke-width='8'/><path d='M50 6 v26 M50 68 v26 M6 50 h26 M68 50 h26' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/></svg>">
+<style>
+:root{
+  --txt:#F3F6FF;
+  --txt2:#A9B4D0;
+  --txt3:#6E7A99;
+  --accent:#38BDF8;
+  --accent2:#A78BFA;
+  --accent3:#F472B6;
+  --warm:#FDE68A;
+  --up:#34D399;
+  --down:#F87171;
+  --glass:rgba(255,255,255,.07);
+  --glass2:rgba(255,255,255,.05);
+  --glass-brd:rgba(255,255,255,.14);
+  --glass-brd2:rgba(255,255,255,.20);
+  --radius:20px;
+  --nav-h:62px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  color:var(--txt);line-height:1.6;min-height:100vh;overflow-x:hidden;
+  background:#070B18;
+}
+/* ===== Aurora 背景 ===== */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+  radial-gradient(120% 90% at 85% -10%,#1b2a5e 0%,transparent 55%),
+  radial-gradient(100% 80% at -10% 15%,#221a4d 0%,transparent 55%),
+  linear-gradient(180deg,#0a1024,#070b18 70%);}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;will-change:transform}
+.blob.b1{width:520px;height:520px;top:-160px;left:-120px;background:radial-gradient(circle,#22d3ee,#0ea5e9 60%,transparent 70%);animation:float1 22s ease-in-out infinite}
+.blob.b2{width:480px;height:480px;top:12%;right:-140px;background:radial-gradient(circle,#a78bfa,#8b5cf6 60%,transparent 70%);animation:float2 26s ease-in-out infinite}
+.blob.b3{width:420px;height:420px;bottom:-120px;left:24%;background:radial-gradient(circle,#f472b6,#ec4899 60%,transparent 70%);animation:float3 30s ease-in-out infinite}
+.blob.b4{width:360px;height:360px;top:42%;left:-130px;background:radial-gradient(circle,#34d399,#10b981 60%,transparent 70%);opacity:.4;animation:float1 34s ease-in-out infinite reverse}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.12)}}
+@keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,70px) scale(1.08)}}
+@keyframes float3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,-50px) scale(1.1)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+a{color:inherit;text-decoration:none}
+
+/* ===== 顶栏（玻璃） ===== */
+.topbar{position:sticky;top:0;z-index:100;height:var(--nav-h);
+  background:rgba(12,18,40,.5);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  border-bottom:1px solid var(--glass-brd)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:0 18px;height:var(--nav-h);display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:.4px;white-space:nowrap}
+.brand .mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;position:relative;
+  background:linear-gradient(135deg,rgba(56,189,248,.9),rgba(167,139,250,.9));box-shadow:0 4px 18px rgba(56,189,248,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.brand .mark svg{width:22px;height:22px}
+.brand b{background:linear-gradient(90deg,#7DD3FC,#C4B5FD);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navtabs{margin-left:auto;display:flex;gap:4px;background:var(--glass2);border:1px solid var(--glass-brd);border-radius:14px;padding:4px}
+.ntab{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;font-size:14px;color:var(--txt2);cursor:pointer;border:none;background:transparent;font-weight:600;white-space:nowrap;transition:.18s}
+.ntab svg{width:17px;height:17px}
+.ntab.on{color:#06121a;background:linear-gradient(135deg,#7DD3FC,#A78BFA);box-shadow:0 4px 16px rgba(129,140,248,.4)}
+.ntab:not(.on):hover{color:var(--txt);background:rgba(255,255,255,.06)}
+.pricelive{display:none;align-items:center;gap:7px;font-size:12px;color:var(--txt2);background:var(--glass2);border:1px solid var(--glass-brd);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.pricelive .dot{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 rgba(52,211,153,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+@media(min-width:720px){.pricelive{display:flex}}
+
+/* ===== 视图切换 ===== */
+.view{display:none;animation:fadein .35s ease}
+.view.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== 玻璃通用 ===== */
+.glass{background:var(--glass);border:1px solid var(--glass-brd);border-radius:var(--radius);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:0 18px 50px rgba(3,6,20,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:none;cursor:pointer;font-weight:700;border-radius:12px;padding:10px 18px;font-size:14px;color:#06121a;background:linear-gradient(135deg,#7DD3FC,#A78BFA);box-shadow:0 6px 20px rgba(129,140,248,.35),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .12s,filter .2s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn svg{width:16px;height:16px}
+.btn.ghost{background:var(--glass2);color:var(--txt);border:1px solid var(--glass-brd);box-shadow:none}
+.btn.ghost:hover{border-color:var(--glass-brd2)}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:10px}
+
+/* ===== 段落标题 ===== */
+.sect-h{display:flex;align-items:center;gap:12px;margin:28px 0 16px}
+.sect-h .glow{width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2));box-shadow:0 0 14px rgba(129,140,248,.8)}
+.sect-h h2{font-size:19px;font-weight:800;letter-spacing:.3px}
+.sect-h .sub{color:var(--txt3);font-size:12.5px;margin-left:auto}
+
+/* ========== 智能推荐视图 ========== */
+.hero{padding:40px 0 8px;text-align:center}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:3px;color:#9BD9FB;border:1px solid rgba(125,211,252,.35);background:rgba(125,211,252,.10);padding:6px 15px;border-radius:999px;font-weight:700;backdrop-filter:blur(8px)}
+.hero h1{font-size:clamp(26px,6.4vw,46px);line-height:1.22;font-weight:900;margin:18px 0 12px;letter-spacing:.4px}
+.hero h1 .grad{background:linear-gradient(90deg,#7DD3FC,#A78BFA,#F9A8D4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--txt2);font-size:clamp(14px,3.4vw,17px);max-width:620px;margin:0 auto}
+.searchbox{max-width:680px;margin:24px auto 0}
+.searchbox .sbar{display:flex;gap:10px;align-items:center;padding:8px;border-radius:18px;
+  background:rgba(255,255,255,.08);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid var(--glass-brd);box-shadow:0 20px 50px rgba(3,6,20,.5)}
+.searchbox .sbar:focus-within{border-color:rgba(125,211,252,.55);box-shadow:0 0 0 4px rgba(125,211,252,.14),0 20px 50px rgba(3,6,20,.5)}
+.searchbox .sbar svg{width:22px;height:22px;color:var(--txt3);flex:none;margin-left:8px}
+.searchbox input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:var(--txt);font-size:16px;padding:10px 4px;height:44px}
+.searchbox input::placeholder{color:var(--txt3)}
+.searchbox .go{flex:none;padding:12px 22px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{font-size:12.5px;color:var(--txt2);border:1px solid var(--glass-brd);background:var(--glass2);backdrop-filter:blur(10px);padding:7px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+.chip:hover{color:#9BD9FB;border-color:rgba(125,211,252,.5);background:rgba(125,211,252,.10)}
+
+.refreshbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;margin:26px 0 8px;flex-wrap:wrap}
+.refreshbar .l{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--txt2)}
+.refreshbar .l b{color:var(--txt);font-variant-numeric:tabular-nums}
+.refreshbar .spin{width:13px;height:13px;border:2px solid rgba(125,211,252,.25);border-top-color:#7DD3FC;border-radius:50%;animation:rot .9s linear infinite;flex:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--txt2);border:1px solid var(--glass-brd);background:var(--glass2);backdrop-filter:blur(12px);border-radius:12px;padding:9px 15px;cursor:pointer;transition:.15s}
+.cat svg{width:16px;height:16px}
+.cat.on{color:#06121a;background:linear-gradient(135deg,#7DD3FC,#A78BFA);border-color:transparent;font-weight:700;box-shadow:0 4px 16px rgba(129,140,248,.35)}
+.cat:not(.on):hover{border-color:rgba(125,211,252,.45);color:#9BD9FB}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.card{display:flex;flex-direction:column;overflow:hidden;position:relative;transition:transform .2s,border-color .2s;border-radius:20px;
+  background:rgba(255,255,255,.06);border:1px solid var(--glass-brd);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:0 16px 40px rgba(3,6,20,.4),inset 0 1px 0 rgba(255,255,255,.06)}
+.card:hover{transform:translateY(-4px);border-color:rgba(125,211,252,.5);box-shadow:0 24px 60px rgba(3,6,20,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.card .imgbox{aspect-ratio:16/10;background:linear-gradient(160deg,rgba(125,211,252,.12),rgba(167,139,250,.08));position:relative;overflow:hidden}
+.card .imgbox img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .4s}
+.card:hover .imgbox img{transform:scale(1.05)}
+.card .catbadge{position:absolute;top:10px;left:10px;font-size:10.5px;font-weight:700;background:rgba(10,16,34,.6);backdrop-filter:blur(6px);color:#9BD9FB;padding:4px 9px;border-radius:8px;border:1px solid rgba(125,211,252,.4)}
+.card .match{position:absolute;top:10px;right:10px;font-size:10.5px;font-weight:800;background:rgba(167,139,250,.22);backdrop-filter:blur(6px);color:#D8C8FF;padding:4px 9px;border-radius:8px;border:1px solid rgba(167,139,250,.5)}
+.card .body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card .brand{font-size:10.5px;color:#9BD9FB;font-weight:700;letter-spacing:1px}
+.card .name{font-size:16px;font-weight:800;line-height:1.35}
+.card .reason{font-size:12.3px;color:var(--txt2);background:rgba(125,211,252,.08);border:1px solid rgba(125,211,252,.18);padding:8px 10px;border-radius:10px;min-height:32px}
+.card .reason b{color:#9BD9FB;font-weight:700}
+.specs{display:flex;flex-wrap:wrap;gap:6px}
+.spec{font-size:10.5px;color:var(--txt2);background:rgba(255,255,255,.05);border:1px solid var(--glass-brd);padding:3px 8px;border-radius:7px}
+.card .foot{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:4px}
+.price{font-size:21px;font-weight:900;color:var(--warm);font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.price small{font-size:12px;font-weight:600;color:var(--txt3)}
+.delta{font-size:11.5px;font-weight:700}
+.delta.up{color:var(--up)}.delta.down{color:var(--down)}.delta.flat{color:var(--txt3)}
+.tick{font-size:10.5px;color:var(--txt3);margin-left:auto}
+.flash{animation:fl 1s}
+@keyframes fl{0%{box-shadow:0 0 0 0 rgba(125,211,252,.0),inset 0 0 0 rgba(125,211,252,0)}30%{box-shadow:0 0 0 2px rgba(125,211,252,.5),inset 0 0 30px rgba(125,211,252,.18)}100%{box-shadow:none}}
+.empty{text-align:center;color:var(--txt3);padding:38px 18px;border:1px dashed var(--glass-brd2);border-radius:var(--radius);font-size:13.5px}
+.empty b{display:block;color:var(--txt2);font-size:15.5px;margin-bottom:6px}
+.scanline{height:3px;width:100%;overflow:hidden;position:relative;border-radius:3px;margin-bottom:18px;background:rgba(125,211,252,.10)}
+.scanline::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,#7DD3FC,transparent);animation:scan 1.1s linear infinite}
+@keyframes scan{from{left:-40%}to{left:100%}}
+.catalog-head{display:flex;align-items:center;gap:12px;margin:34px 0 4px}
+.catalog-head h2{font-size:19px;font-weight:800}
+.catalog-head .cnt{color:var(--txt3);font-size:13px}
+.catalog-note{color:var(--txt3);font-size:12px;margin-bottom:16px;line-height:1.7}
+
+/* ========== DIY 装机视图 ========== */
+.diy-hero{padding:34px 0 4px}
+.diy-hero h1{font-size:clamp(24px,5.6vw,38px);font-weight:900;letter-spacing:.3px}
+.diy-hero h1 .grad{background:linear-gradient(90deg,#FCA5A5,#FBBF24,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.diy-hero p{color:var(--txt2);font-size:clamp(13px,3.3vw,15.5px);margin-top:8px;max-width:640px}
+.diy-layout{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+@media(min-width:1024px){.diy-layout{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}}
+.diy-col,.diy-cats,.picker,.itemlist,.stick,.config,.compat{min-width:0}
+.diy-cats{width:100%}
+.diy-col{display:flex;flex-direction:column;gap:16px}
+.group-label{font-size:12px;color:var(--txt3);letter-spacing:2px;margin:16px 4px 8px;font-weight:700}
+.group-label:first-child{margin-top:2px}
+.diy-cats{display:flex;gap:8px;flex-wrap:wrap}
+.diy-cat{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--txt2);border:1px solid var(--glass-brd);background:var(--glass2);border-radius:11px;padding:8px 13px;cursor:pointer;transition:.15s}
+.diy-cat svg{width:15px;height:15px}
+.diy-cat.on{color:#06121a;background:linear-gradient(135deg,#7DD3FC,#A78BFA);border-color:transparent;font-weight:700}
+.diy-cat:not(.on):hover{border-color:rgba(125,211,252,.45);color:#9BD9FB}
+.ntab span,.chip,.cat span,.diy-cat span{pointer-events:none}
+.crow,.crow .cat,.crow .cname,.crow .cprice{cursor:default}
+.cstat .pill i,.cov .cs i{font-style:normal}
+.picker{min-height:260px}
+.picker .ph{display:flex;align-items:center;gap:10px;padding:15px 17px;border-bottom:1px solid var(--glass-brd)}
+.picker .ph .t{font-size:15px;font-weight:800}
+.picker .ph .c{font-size:11.5px;color:var(--txt3);margin-left:auto}
+.itemlist{max-height:560px;overflow-y:auto;padding:8px}
+.itemlist::-webkit-scrollbar{width:6px}
+.itemlist::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px}
+.item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;cursor:pointer;transition:.15s;border:1px solid transparent;min-width:0}
+.item:hover{background:rgba(255,255,255,.05);border-color:var(--glass-brd)}
+.item.sel{background:rgba(125,211,252,.10);border-color:rgba(125,211,252,.45)}
+.item .im{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--glass-brd)}
+.item .im svg{width:20px;height:20px;color:#9BD9FB}
+.item .meta{flex:1;min-width:0;overflow:hidden}
+.item .mname{font-size:13.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .mname .br{color:var(--txt3);font-weight:600;margin-right:6px;font-size:12px}
+.item .mspec{font-size:11px;color:var(--txt3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .iprice{font-size:14px;font-weight:800;color:var(--warm);font-variant-numeric:tabular-nums;flex:none}
+.item .pick{flex:none}
+.item .pick.off{opacity:.6}
+.selfree{color:var(--up);font-size:12px;font-weight:700}
+.stick{position:sticky;top:calc(var(--nav-h) + 12px)}
+.config .chead{display:flex;align-items:center;gap:10px;padding:15px 17px;border-bottom:1px solid var(--glass-brd)}
+.config .chead .t{font-size:15px;font-weight:800}
+.config .chead .cnt{font-size:11.5px;color:var(--txt3);margin-left:auto}
+.clist{max-height:300px;overflow-y:auto;padding:6px 12px}
+.clist::-webkit-scrollbar{width:6px}
+.clist::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px}
+.crow{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px dashed rgba(255,255,255,.08)}
+.crow .cname{flex:1;min-width:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cname .cat{color:var(--txt3);font-size:10.5px;margin-right:5px}
+.crow .cprice{font-size:12.5px;font-weight:700;color:var(--warm);flex:none}
+.crow .x{flex:none;width:24px;height:24px;border-radius:8px;border:none;cursor:pointer;background:rgba(248,113,113,.12);color:#FCA5A5;font-size:14px;line-height:1;display:grid;place-items:center}
+.crow .x:hover{background:rgba(248,113,113,.25)}
+.ctotal{display:flex;align-items:center;gap:8px;padding:14px 16px;border-top:1px solid var(--glass-brd)}
+.ctotal .lbl{font-size:12.5px;color:var(--txt3)}
+.ctotal .num{font-size:22px;font-weight:900;color:var(--warm);margin-left:auto;font-variant-numeric:tabular-nums}
+.cfoot{display:flex;gap:8px;padding:0 16px 14px}
+.cfoot .btn{flex:1;justify-content:center}
+.compat .chead{display:flex;align-items:center;gap:10px;padding:15px 17px;border-bottom:1px solid var(--glass-brd)}
+.compat .chead .t{font-size:15px;font-weight:800}
+.cov{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--glass-brd);font-size:13px}
+.cov .cs{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.cov .cs svg{width:13px;height:13px}
+.cov .cs.pass{background:rgba(52,211,153,.16);color:#6EE7B7;border:1px solid rgba(52,211,153,.5)}
+.cov .cs.warn{background:rgba(251,191,36,.16);color:#FCD34D;border:1px solid rgba(251,191,36,.5)}
+.cov .cs.fail{background:rgba(248,113,113,.16);color:#FCA5A5;border:1px solid rgba(248,113,113,.5)}
+.cov .cs.unk{background:rgba(255,255,255,.07);color:var(--txt3);border:1px solid var(--glass-brd)}
+.cov .cm{flex:1}
+.cov .cm .tt{font-size:13px;font-weight:700}
+.cov .cm .mm{font-size:11.5px;color:var(--txt3);margin-top:1px}
+.cov .cm .mm.ok{color:var(--up)}
+.cov .cm .mm.bad{color:#FCA5A5}
+.cov .cm .mm.warn{color:#FCD34D}
+.cstat{display:flex;align-items:center;gap:12px;padding:13px 16px;font-weight:700;font-size:14px}
+.cstat .pill{padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:800}
+.cstat .pill.pass{background:rgba(52,211,153,.16);color:#6EE7B7;border:1px solid rgba(52,211,153,.5)}
+.cstat .pill.warn{background:rgba(251,191,36,.16);color:#FCD34D;border:1px solid rgba(251,191,36,.5)}
+.cstat .pill.fail{background:rgba(248,113,113,.16);color:#FCA5A5;border:1px solid rgba(248,113,113,.5)}
+.cstat .pill.unk{background:rgba(255,255,255,.07);color:var(--txt3);border:1px solid var(--glass-brd)}
+.cstat .counts{margin-left:auto;font-size:11.5px;color:var(--txt3);font-weight:500;display:flex;gap:10px}
+.cstat .counts i{font-style:normal}
+.cstat .counts .ok{color:var(--up)}
+.cstat .counts .wd{color:#FCD34D}
+.cstat .counts .fl{color:#FCA5A5}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:999;
+  background:rgba(20,28,56,.85);backdrop-filter:blur(14px);color:var(--txt);
+  border:1px solid var(--glass-brd2);padding:11px 20px;border-radius:12px;font-size:13px;
+  box-shadow:0 16px 40px rgba(2,4,14,.6);transition:opacity .3s;opacity:0;pointer-events:none}
+
+footer{padding:30px 0 44px;text-align:center;color:var(--txt3);font-size:12px;line-height:2}
+footer .mark{margin:0 auto 10px;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#7DD3FC,#A78BFA);display:grid;place-items:center;box-shadow:0 6px 20px rgba(129,140,248,.4)}
+
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6" stroke="#06121a" stroke-width="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#06121a" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span>智选<b>科技</b></span>
+    </div>
+    <div class="navtabs" id="navtabs">
+      <button class="ntab on" data-view="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>智能推荐</span></button>
+      <button class="ntab" data-view="diy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4 4 14M10 8l2 2M9 11l2 2M8 14l2 2M7 17l2 2M15 5l4 4-3 1-2-2 1-3z"/><path d="M12 20l3-3M4 4v4"/></svg><span>DIY 装机</span></button>
+    </div>
+    <div class="pricelive"><span class="dot"></span><span>价格监控中</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ================= 智能推荐 ================= -->
+  <section class="view on" id="view-rec">
+    <div class="hero">
+      <span class="eyebrow">SMART PICK · 智能匹配引擎</span>
+      <h1>说出你的需求，<br class="br-m"><span class="grad">一键匹配最合适的设备</span></h1>
+      <p>输入预算、用途或偏好，从手机、平板、笔记本、智能手表到电视，自动为你生成配置与推荐。</p>
+      <div class="searchbox">
+        <div class="sbar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="text" placeholder="例如：预算5000元，喜欢拍照，还要长续航的手机">
+          <button class="btn go" id="goBtn">开始匹配</button>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+
+    <div class="refreshbar glass">
+      <div class="l"><span class="spin" id="spin"></span><span>价格每 <b id="intervalTxt">25</b> 秒自动刷新 · 上次更新 <b id="lastTime">--:--:--</b></span></div>
+      <button class="btn ghost sm" id="refreshBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>手动刷新价格</button>
+    </div>
+
+    <div class="cats" id="cats"></div>
+
+    <div class="sect-h" id="resHead" style="display:none">
+      <span class="glow"></span><h2 id="resTitle">为你推荐</h2><span class="sub" id="resSub"></span>
+    </div>
+    <div class="scanline" id="scanline" style="display:none"></div>
+    <div class="grid" id="results"></div>
+
+    <div class="catalog-head"><span class="glow"></span><h2>全品类产品库</h2><span class="cnt" id="catCnt"></span></div>
+    <p class="catalog-note" id="catalogNote">价格与行情为演示数据，定时小幅波动刷新以便观察变化，实际成交价请以电商平台为准。</p>
+    <div class="grid" id="catalog"></div>
+  </section>
+
+  <!-- ================= DIY 装机 ================= -->
+  <section class="view" id="view-diy">
+    <div class="diy-hero">
+      <h1>积木式 <span class="grad">DIY 装机工坊</span></h1>
+      <p>自由挑选 CPU、显卡、主板、内存、硬盘、电源、机箱、散热器等配件，实时计算整机总价，并自动进行 8 项硬件兼容性检测。</p>
+    </div>
+
+    <div class="diy-layout">
+      <div class="diy-col">
+        <div class="picker glass">
+          <div class="ph"><span class="t" id="pickerTitle">选择配件</span><span class="c" id="pickerCount"></span></div>
+          <div class="itemlist" id="itemList"></div>
+        </div>
+      </div>
+
+      <div class="diy-col">
+        <div class="stick">
+          <div class="config glass">
+            <div class="chead"><span class="t">当前配置清单</span><span class="cnt" id="cfgCnt"></span></div>
+            <div class="clist" id="cfgList"></div>
+            <div class="ctotal"><span class="lbl">整机参考总价</span><span class="num" id="totalPrice">¥0</span></div>
+            <div class="cfoot">
+              <button class="btn ghost sm" id="clearBtn">清空</button>
+              <button class="btn sm" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>复制配置单</button>
+            </div>
+          </div>
+          <div class="compat glass" style="margin-top:16px">
+            <div class="chead"><span class="t">兼容性检测</span></div>
+            <div id="compatBody"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6" stroke="#06121a" stroke-width="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#06121a" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    <div>智选科技 · 智能推荐 + DIY 装机工坊</div>
+    <div>产品图片与参数来自公开资料，价格为演示数据，仅供参考</div>
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+
+/* ============ 智能推荐 · 图片资源（永久链接） ============ */
+const IMG = {
+  iphone16pro:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Aa9ebHRmmoiIoExaScgc3ZIUnDf",
+  mate70pro:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/T5kkb0LnGoiD4yxvL5WcrNJLnof",
+  xiaomi15ultra:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H9R5buPoGo4r33xfdRwc3F6Qnid",
+  s25ultra:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Yv0SbXZ19oEQAFxjBtecNOuCnTb",
+  vivox200pro:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Bp8lbtE3BowoCUxpxdZcnpRcnmg",
+  ipadpro:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WU91bnx32o490QxwxPicwkznnxf",
+  matepadpro:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NRvLbITUOoypa9xFbj6cj9uEn6f",
+  xiaomipad7pro:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I0tpb9hQQoLPkwx7bP8ch0MQnrf",
+  macbookair:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vlw2bFsKyo3N3bx7h4QcXIfLndb",
+  legion:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TyNgbNL12oVy12xyxjGcmPPbnch",
+  matebook:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZKrsb1Atloos7Sx9Uv8cTXLdnYd",
+  asustuf:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W78DbDzWQod9zVx72HNcFioFncb",
+  xiaoxinpro:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MLhRbxDiLob5pqxCjVLcYYFGnKL",
+  applewatch:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Nkg7b8Xizots80xQuxjcaQ2VnVP",
+  huaweiwatchgt5:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Bzzlbxjp4orUWkxhtzqcBOY3nYq",
+  xiaomiwatchs4:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GdrcbLAk6opovnxWLWOc7eJknue",
+  sonytv:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HZVlbKEp8omADlxjtN1cxafAneg",
+  samsungtv:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MqbpbpfQsoXEoexdU5scALx0n3c",
+  xiaomitv:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LYIPbL3CSoazwbxKe9wclySqnTe",
+  hisensetv:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FMKsb1PPko5k8txrwoTcMdwQnzc"
+};
+
+/* ============ 智能推荐 · 产品库 ============ */
+const RAW = [
+  {id:"iphone16pro",name:"iPhone 16 Pro",brand:"Apple",cat:"手机",img:IMG.iphone16pro,
+   price:7999,specs:["A18 Pro 芯片","6.3″ ProMotion","4800万三摄","钛金属机身"],
+   tags:["苹果","ios","生态","拍照","录像","视频","旗舰","高端","摄影","影像"],
+   why:"苹果生态与影像旗舰，视频与拍照俱佳，适合果粉与内容创作者"},
+  {id:"mate70pro",name:"华为 Mate 70 Pro",brand:"HUAWEI",cat:"手机",img:IMG.mate70pro,
+   price:6499,specs:["麒麟 9020","6.9″ 120Hz","红枫原色影像","5500mAh"],
+   tags:["华为","鸿蒙","国产","信号","商务","续航","拍照","摄影","影像","旗舰"],
+   why:"鸿蒙生态 + 顶级信号与影像，商务与拍照兼顾，长续航体验佳"},
+  {id:"xiaomi15ultra",name:"小米 15 Ultra",brand:"Xiaomi",cat:"手机",img:IMG.xiaomi15ultra,
+   price:6499,specs:["骁龙8至尊版","徕卡一英寸主摄","2亿潜望长焦","6000mAh"],
+   tags:["小米","安卓","拍照","摄影","长焦","影像","徕卡","旗舰","性价比"],
+   why:"徕卡光学影像标杆，长焦强悍，安卓旗舰里性价比突出"},
+  {id:"s25ultra",name:"三星 Galaxy S25 Ultra",brand:"SAMSUNG",cat:"手机",img:IMG.s25ultra,
+   price:9699,specs:["骁龙8至尊版","6.9″ QHD+","2亿四摄","S Pen 手写笔"],
+   tags:["三星","安卓","旗舰","屏幕","生产力","商务","高端","手写笔"],
+   why:"顶级屏幕与生产力，内置S Pen，适合商务与重度办公人群"},
+  {id:"vivox200pro",name:"vivo X200 Pro",brand:"vivo",cat:"手机",img:IMG.vivox200pro,
+   price:5499,specs:["天玑9400","蔡司2亿长焦","6000mAh","90W快充"],
+   tags:["vivo","安卓","拍照","摄影","长焦","影像","续航","快充","性价比"],
+   why:"蔡司影像 + 6000mAh大电池，续航与长焦拍照双强，性价比高"},
+
+  {id:"ipadpro",name:"iPad Pro M4",brand:"Apple",cat:"平板",img:IMG.ipadpro,
+   price:8999,specs:["M4 芯片","13″ 双层OLED","Apple Pencil Pro","妙控键盘"],
+   tags:["苹果","平板","创作","绘画","设计","办公","生产力","高端","影音"],
+   why:"M4性能天花板，专业创作与绘画首选，生态完备"},
+  {id:"matepadpro",name:"华为 MatePad Pro",brand:"HUAWEI",cat:"平板",img:IMG.matepadpro,
+   price:4999,specs:["13.2″ OLED","星闪手写笔","鸿蒙多屏协同","轻薄机身"],
+   tags:["华为","平板","办公","生产力","绘画","鸿蒙","影音"],
+   why:"鸿蒙协同办公体验出色，星闪笔书写绘画流畅，轻薄便携"},
+  {id:"xiaomipad7pro",name:"小米平板 7 Pro",brand:"Xiaomi",cat:"平板",img:IMG.xiaomipad7pro,
+   price:2499,specs:["骁龙8s至尊版","11.2″ 144Hz","120W快充","高性价比"],
+   tags:["小米","平板","性价比","影音","学习","娱乐","追剧"],
+   why:"性能与价格兼顾，影音娱乐和学习办公都够用，性价比之选"},
+
+  {id:"macbookair",name:"MacBook Air M3",brand:"Apple",cat:"笔记本",img:IMG.macbookair,
+   price:8999,specs:["M3 芯片","13.6″ 视网膜屏","18小时续航","1.24kg"],
+   tags:["苹果","轻薄","办公","学生","续航","移动办公","编程","写论文"],
+   why:"超轻薄 + 全天续航，学生与移动办公人群的不二之选"},
+  {id:"legion",name:"联想拯救者 R9000P",brand:"Lenovo",cat:"笔记本",img:IMG.legion,
+   price:8499,specs:["锐龙 高性能","RTX 4060","16″ 2.5K 165Hz","电竞散热"],
+   tags:["联想","游戏","电竞","高性能","显卡","创作","3A"],
+   why:"3A大作与创作渲染通吃，2.5K高刷屏游戏体验出色"},
+  {id:"matebook",name:"华为 MateBook X Pro",brand:"HUAWEI",cat:"笔记本",img:IMG.matebook,
+   price:9999,specs:["酷睿Ultra","980g 超轻","14.2″ 触控","鸿蒙协同"],
+   tags:["华为","轻薄","办公","商务","生产力","触控","便携"],
+   why:"980g极致轻薄，商务出差与触控办公体验出众"},
+  {id:"asustuf",name:"华硕天选 Air",brand:"ASUS",cat:"笔记本",img:IMG.asustuf,
+   price:6999,specs:["锐龙 R7","RTX 5060","14″ 2.5K","轻薄游戏本"],
+   tags:["华硕","游戏","学生","轻薄游戏","性价比","创作","电竞"],
+   why:"轻薄机身里的游戏性能，学生党兼顾学习与游戏的高性价比选择"},
+  {id:"xiaoxinpro",name:"联想小新 Pro 14",brand:"Lenovo",cat:"笔记本",img:IMG.xiaoxinpro,
+   price:5499,specs:["酷睿Ultra","14″ 2.8K 120Hz","32GB 内存","全能轻薄"],
+   tags:["联想","轻薄","学生","办公","性价比","全能","写论文","编程"],
+   why:"32GB大内存 + 2.8K高刷屏，全能轻薄本的性价比标杆"},
+
+  {id:"applewatch",name:"Apple Watch Series 10",brand:"Apple",cat:"手表",img:IMG.applewatch,
+   price:2999,specs:["46mm","全天候健康监测","ECG 心电图","快速充电"],
+   tags:["苹果","运动","健康","心率","跑步","睡眠","通知","生态"],
+   why:"与iPhone深度联动，健康监测全面，运动记录精准"},
+  {id:"huaweiwatchgt5",name:"华为 WATCH GT 5",brand:"HUAWEI",cat:"手表",img:IMG.huaweiwatchgt5,
+   price:1488,specs:["46mm","2周超长续航","北斗卫星消息","血氧心率"],
+   tags:["华为","运动","健康","长续航","续航","跑步","心率","GPS"],
+   why:"两周超长续航 + 专业运动健康，日常运动佩戴省心"},
+  {id:"xiaomiwatchs4",name:"小米 Watch S4",brand:"Xiaomi",cat:"手表",img:IMG.xiaomiwatchs4,
+   price:999,specs:["血氧心率","eSIM 独立通话","长续航","高性价比"],
+   tags:["小米","性价比","运动","健康","血氧","心率","跑步","睡眠"],
+   why:"功能全面的入门智能手表，eSIM独立通话，性价比极高"},
+
+  {id:"sonytv",name:"索尼 BRAVIA OLED",brand:"SONY",cat:"电视",img:IMG.sonytv,
+   price:12999,specs:["65″ OLED","XR 认知芯片","HDMI2.1 120Hz","PS5 专属优化"],
+   tags:["索尼","oled","画质","电影","游戏","ps5","高端","影音"],
+   why:"OLED黑场与XR画质引擎，电影与PS5游戏体验天花板"},
+  {id:"samsungtv",name:"三星 Neo QLED 8K",brand:"SAMSUNG",cat:"电视",img:IMG.samsungtv,
+   price:24999,specs:["85″ Neo QLED","8K 分辨率","量子点","旗舰画质"],
+   tags:["三星","8k","画质","qled","高端","影音","巨幕"],
+   why:"8K巨幕 + 量子点广色域，影音发烧友的客厅旗舰"},
+  {id:"xiaomitv",name:"小米电视 S Pro",brand:"Xiaomi",cat:"电视",img:IMG.xiaomitv,
+   price:4299,specs:["65″ Mini LED","144Hz","4K","高性价比"],
+   tags:["小米","性价比","miniled","游戏","4k","144hz","家庭","追剧"],
+   why:"Mini LED + 144Hz，画质游戏兼顾，客厅性价比之王"},
+  {id:"hisensetv",name:"海信 65E8D",brand:"Hisense",cat:"电视",img:IMG.hisensetv,
+   price:3599,specs:["65″ ULED","量子点高色域","4K 超高清","AI声控"],
+   tags:["海信","性价比","uled","4k","家庭","影音","追剧","大屏"],
+   why:"ULED高色域 + 4K，家庭观影大屏的实惠选择"}
+];
+
+const CATS = [
+  {key:"全部",label:"全部",icon:"grid"},
+  {key:"手机",label:"手机",icon:"phone"},
+  {key:"平板",label:"平板",icon:"tablet"},
+  {key:"笔记本",label:"笔记本",icon:"laptop"},
+  {key:"手表",label:"智能手表",icon:"watch"},
+  {key:"电视",label:"电视",icon:"tv"}
+];
+const CHIPS = [
+  "预算5000元 拍照手机","学生党 轻薄笔记本","4K 游戏电视",
+  "长续航 运动手表","安卓 旗舰 长焦","苹果 全家桶生态"
+];
+
+/* ============ DIY 装机 · 类别 ============ */
+const DIYCATS = [
+  {key:'cpu',label:'CPU',group:'台式机核心',icon:'cpu'},
+  {key:'gpu',label:'显卡',group:'台式机核心',icon:'gpu'},
+  {key:'motherboard',label:'主板',group:'台式机核心',icon:'mb'},
+  {key:'ram',label:'内存',group:'台式机核心',icon:'ram'},
+  {key:'ssd',label:'固态硬盘',group:'台式机核心',icon:'ssd'},
+  {key:'hdd',label:'机械硬盘',group:'台式机核心',icon:'hdd'},
+  {key:'psu',label:'电源',group:'台式机核心',icon:'psu'},
+  {key:'case',label:'机箱',group:'台式机核心',icon:'case'},
+  {key:'cooler',label:'CPU散热器',group:'台式机核心',icon:'cooler'},
+  {key:'monitor',label:'显示器',group:'外设',icon:'monitor'},
+  {key:'keyboard_mouse',label:'键鼠套装',group:'外设',icon:'kb'},
+  {key:'laptop',label:'笔记本',group:'整机 · 消费电子',icon:'laptop'},
+  {key:'phone',label:'手机',group:'整机 · 消费电子',icon:'phone'},
+  {key:'tablet',label:'平板',group:'整机 · 消费电子',icon:'tablet'},
+  {key:'smartwatch',label:'智能手表',group:'整机 · 消费电子',icon:'watch'}
+];
+const DIY_REQUIRED = ['cpu','gpu','motherboard','ram','ssd','psu','case','cooler'];
+
+/* ============ DIY 装机 · 配件数据 ============ */
+const DIY = {
+cpu:[
+ {id:'cpu-intel-14900k',brand:'Intel',name:'酷睿 i9-14900K',price:4299,socket:'LGA1700',cores:24,threads:32,boost:6.0,tdp:125},
+ {id:'cpu-intel-14700kf',brand:'Intel',name:'酷睿 i7-14700KF',price:2899,socket:'LGA1700',cores:20,threads:28,boost:5.6,tdp:125},
+ {id:'cpu-intel-14600kf',brand:'Intel',name:'酷睿 i5-14600KF',price:1899,socket:'LGA1700',cores:14,threads:20,boost:5.3,tdp:125},
+ {id:'cpu-intel-14400f',brand:'Intel',name:'酷睿 i5-14400F',price:1199,socket:'LGA1700',cores:10,threads:16,boost:4.7,tdp:65},
+ {id:'cpu-intel-13400f',brand:'Intel',name:'酷睿 i5-13400F',price:999,socket:'LGA1700',cores:10,threads:16,boost:4.6,tdp:65},
+ {id:'cpu-intel-13100',brand:'Intel',name:'酷睿 i3-13100',price:799,socket:'LGA1700',cores:4,threads:8,boost:4.5,tdp:60},
+ {id:'cpu-intel-12100f',brand:'Intel',name:'酷睿 i3-12100F',price:599,socket:'LGA1700',cores:4,threads:8,boost:4.3,tdp:58},
+ {id:'cpu-intel-g6900',brand:'Intel',name:'赛扬 G6900',price:349,socket:'LGA1700',cores:2,threads:2,boost:3.4,tdp:46},
+ {id:'cpu-amd-9950x',brand:'AMD',name:'锐龙 R9 9950X',price:4999,socket:'AM5',cores:16,threads:32,boost:5.7,tdp:170},
+ {id:'cpu-amd-9800x3d',brand:'AMD',name:'锐龙 R7 9800X3D',price:3499,socket:'AM5',cores:8,threads:16,boost:5.2,tdp:120},
+ {id:'cpu-amd-7900x',brand:'AMD',name:'锐龙 R9 7900X',price:2999,socket:'AM5',cores:12,threads:24,boost:5.6,tdp:170},
+ {id:'cpu-amd-7700x',brand:'AMD',name:'锐龙 R7 7700X',price:1899,socket:'AM5',cores:8,threads:16,boost:5.4,tdp:105},
+ {id:'cpu-amd-7600x',brand:'AMD',name:'锐龙 R5 7600X',price:1299,socket:'AM5',cores:6,threads:12,boost:5.3,tdp:105},
+ {id:'cpu-amd-5700x3d',brand:'AMD',name:'锐龙 R7 5700X3D',price:1499,socket:'AM4',cores:8,threads:16,boost:4.1,tdp:105},
+ {id:'cpu-amd-5700x',brand:'AMD',name:'锐龙 R7 5700X',price:1099,socket:'AM4',cores:8,threads:16,boost:4.6,tdp:65},
+ {id:'cpu-amd-5600',brand:'AMD',name:'锐龙 R5 5600',price:699,socket:'AM4',cores:6,threads:12,boost:4.4,tdp:65},
+ {id:'cpu-amd-5500',brand:'AMD',name:'锐龙 R5 5500',price:549,socket:'AM4',cores:6,threads:12,boost:4.2,tdp:65},
+ {id:'cpu-amd-4500',brand:'AMD',name:'锐龙 R5 4500',price:449,socket:'AM4',cores:6,threads:12,boost:4.1,tdp:65}
+],
+gpu:[
+ {id:'gpu-igpu',brand:'核显',name:'CPU 集成核显',price:0,vram:'共享内存',len:0,tdp:0},
+ {id:'gpu-rtx5090',brand:'NVIDIA',name:'RTX 5090',price:16999,vram:'32GB GDDR7',len:340,tdp:500},
+ {id:'gpu-rtx5080',brand:'NVIDIA',name:'RTX 5080',price:9999,vram:'16GB GDDR7',len:310,tdp:360},
+ {id:'gpu-rtx4090',brand:'NVIDIA',name:'RTX 4090',price:13999,vram:'24GB GDDR6X',len:336,tdp:450},
+ {id:'gpu-rtx4080s',brand:'NVIDIA',name:'RTX 4080 Super',price:7999,vram:'16GB GDDR6X',len:304,tdp:320},
+ {id:'gpu-rtx4070tis',brand:'NVIDIA',name:'RTX 4070 Ti Super',price:5999,vram:'16GB GDDR6X',len:285,tdp:285},
+ {id:'gpu-rtx4070s',brand:'NVIDIA',name:'RTX 4070 Super',price:4299,vram:'12GB GDDR6X',len:267,tdp:220},
+ {id:'gpu-rtx4060ti-16g',brand:'NVIDIA',name:'RTX 4060 Ti 16GB',price:3499,vram:'16GB GDDR6',len:245,tdp:165},
+ {id:'gpu-rtx4060ti',brand:'NVIDIA',name:'RTX 4060 Ti',price:2999,vram:'8GB GDDR6',len:240,tdp:160},
+ {id:'gpu-rtx4060',brand:'NVIDIA',name:'RTX 4060',price:2399,vram:'8GB GDDR6',len:230,tdp:115},
+ {id:'gpu-rtx3060',brand:'NVIDIA',name:'RTX 3060 12GB',price:1799,vram:'12GB GDDR6',len:220,tdp:170},
+ {id:'gpu-rtx3050',brand:'NVIDIA',name:'RTX 3050',price:1399,vram:'8GB GDDR6',len:200,tdp:130},
+ {id:'gpu-gtx1650',brand:'NVIDIA',name:'GTX 1650',price:899,vram:'4GB GDDR6',len:180,tdp:75},
+ {id:'gpu-rx7900xtx',brand:'AMD',name:'RX 7900 XTX',price:6999,vram:'24GB GDDR6',len:287,tdp:355},
+ {id:'gpu-rx7900xt',brand:'AMD',name:'RX 7900 XT',price:5999,vram:'20GB GDDR6',len:276,tdp:315},
+ {id:'gpu-rx7800xt',brand:'AMD',name:'RX 7800 XT',price:3699,vram:'16GB GDDR6',len:267,tdp:263},
+ {id:'gpu-rx7700xt',brand:'AMD',name:'RX 7700 XT',price:2899,vram:'12GB GDDR6',len:253,tdp:245},
+ {id:'gpu-rx7600',brand:'AMD',name:'RX 7600',price:1999,vram:'8GB GDDR6',len:220,tdp:165},
+ {id:'gpu-rx6750gre',brand:'AMD',name:'RX 6750 GRE 10GB',price:1599,vram:'10GB GDDR6',len:260,tdp:215},
+ {id:'gpu-rx6650xt',brand:'AMD',name:'RX 6650 XT',price:1399,vram:'8GB GDDR6',len:215,tdp:180},
+ {id:'gpu-arc-b580',brand:'Intel',name:'Arc B580',price:1799,vram:'12GB GDDR6',len:240,tdp:225},
+ {id:'gpu-arc-a750',brand:'Intel',name:'Arc A750',price:1299,vram:'8GB GDDR6',len:230,tdp:225}
+],
+motherboard:[
+ {id:'mb-z790-hero',brand:'华硕',name:'ROG MAXIMUS Z790 HERO',price:5499,socket:'LGA1700',ff:'ATX',ramType:'DDR5',m2:5},
+ {id:'mb-z790-atx',brand:'华硕',name:'ROG STRIX Z790-A GAMING WIFI',price:2499,socket:'LGA1700',ff:'ATX',ramType:'DDR5',m2:4},
+ {id:'mb-z790m',brand:'微星',name:'MAG Z790 TOMAHAWK WIFI',price:1899,socket:'LGA1700',ff:'ATX',ramType:'DDR5',m2:4},
+ {id:'mb-z790m-ddr4',brand:'技嘉',name:'Z790 GAMING X AX DDR4',price:1699,socket:'LGA1700',ff:'ATX',ramType:'DDR4',m2:4},
+ {id:'mb-b760m',brand:'华硕',name:'TUF GAMING B760M-PLUS WIFI',price:1099,socket:'LGA1700',ff:'mATX',ramType:'DDR4',m2:2},
+ {id:'mb-b760m-d5',brand:'微星',name:'MAG B760M MORTAR WIFI DDR5',price:1199,socket:'LGA1700',ff:'mATX',ramType:'DDR5',m2:2},
+ {id:'mb-b760-atx',brand:'技嘉',name:'B760 GAMING X AX',price:999,socket:'LGA1700',ff:'ATX',ramType:'DDR5',m2:2},
+ {id:'mb-b760m-itx',brand:'华硕',name:'ROG STRIX B760-I GAMING WIFI',price:1399,socket:'LGA1700',ff:'ITX',ramType:'DDR5',m2:2},
+ {id:'mb-h610',brand:'昂达',name:'H610M-VH',price:449,socket:'LGA1700',ff:'mATX',ramType:'DDR4',m2:1},
+ {id:'mb-h610m-pro',brand:'微星',name:'PRO H610M-E DDR4',price:549,socket:'LGA1700',ff:'mATX',ramType:'DDR4',m2:1},
+ {id:'mb-x670e',brand:'华硕',name:'ROG CROSSHAIR X670E HERO',price:4299,socket:'AM5',ff:'ATX',ramType:'DDR5',m2:4},
+ {id:'mb-x670e-atx',brand:'微星',name:'MPG X670E CARBON WIFI',price:2599,socket:'AM5',ff:'ATX',ramType:'DDR5',m2:4},
+ {id:'mb-b650m',brand:'微星',name:'MAG B650M MORTAR WIFI',price:1299,socket:'AM5',ff:'mATX',ramType:'DDR5',m2:2},
+ {id:'mb-b650-atx',brand:'技嘉',name:'B650 AORUS ELITE AX',price:1199,socket:'AM5',ff:'ATX',ramType:'DDR5',m2:2},
+ {id:'mb-a620m',brand:'华擎',name:'A620M-HDV/M.2',price:599,socket:'AM5',ff:'mATX',ramType:'DDR5',m2:1},
+ {id:'mb-b550m',brand:'华硕',name:'TUF GAMING B550M-PLUS',price:699,socket:'AM4',ff:'mATX',ramType:'DDR4',m2:2},
+ {id:'mb-b550-atx',brand:'微星',name:'MAG B550 TOMAHAWK',price:899,socket:'AM4',ff:'ATX',ramType:'DDR4',m2:2},
+ {id:'mb-a520m',brand:'技嘉',name:'A520M K V2',price:399,socket:'AM4',ff:'mATX',ramType:'DDR4',m2:1}
+],
+ram:[
+ {id:'ram-ddr5-96g',brand:'芝奇',name:'皇家戟 96GB (48G×2) DDR5 6400',price:2299,cap:'96GB',type:'DDR5',speed:'6400MHz'},
+ {id:'ram-ddr5-64g',brand:'芝奇',name:'幻锋戟 64GB (32G×2) DDR5 6000',price:1499,cap:'64GB',type:'DDR5',speed:'6000MHz'},
+ {id:'ram-ddr5-64g-6400',brand:'海盗船',name:'统治者 64GB (32G×2) DDR5 6400',price:1699,cap:'64GB',type:'DDR5',speed:'6400MHz'},
+ {id:'ram-ddr5-32g-6400',brand:'海盗船',name:'统治者 32GB (16G×2) DDR5 6400',price:899,cap:'32GB',type:'DDR5',speed:'6400MHz'},
+ {id:'ram-ddr5-32g-7200',brand:'芝奇',name:'幻锋戟 32GB (16G×2) DDR5 7200',price:1199,cap:'32GB',type:'DDR5',speed:'7200MHz'},
+ {id:'ram-ddr5-32g',brand:'金百达',name:'银爵 32GB (16G×2) DDR5 6000',price:549,cap:'32GB',type:'DDR5',speed:'6000MHz'},
+ {id:'ram-ddr5-32g-hynix',brand:'光威',name:'龙武 32GB (16G×2) DDR5 6000 海力士A-die',price:599,cap:'32GB',type:'DDR5',speed:'6000MHz'},
+ {id:'ram-ddr5-16g-6000',brand:'金百达',name:'银爵 16GB (8G×2) DDR5 6000',price:349,cap:'16GB',type:'DDR5',speed:'6000MHz'},
+ {id:'ram-ddr5-16g',brand:'光威',name:'天策 16GB (8G×2) DDR5 5600',price:299,cap:'16GB',type:'DDR5',speed:'5600MHz'},
+ {id:'ram-ddr5-48g-single',brand:'金士顿',name:'FURY Beast 48GB DDR5 5600 单条',price:799,cap:'48GB',type:'DDR5',speed:'5600MHz'},
+ {id:'ram-ddr4-64g',brand:'金士顿',name:'FURY 64GB (32G×2) DDR4 3200',price:899,cap:'64GB',type:'DDR4',speed:'3200MHz'},
+ {id:'ram-ddr4-32g-3600',brand:'芝奇',name:'幻光戟 32GB (16G×2) DDR4 3600',price:549,cap:'32GB',type:'DDR4',speed:'3600MHz'},
+ {id:'ram-ddr4-16g-3600',brand:'英睿达',name:'铂胜 16GB (8G×2) DDR4 3600',price:299,cap:'16GB',type:'DDR4',speed:'3600MHz'},
+ {id:'ram-ddr4-16g',brand:'金士顿',name:'FURY 16GB (8G×2) DDR4 3200',price:249,cap:'16GB',type:'DDR4',speed:'3200MHz'},
+ {id:'ram-ddr4-16g-single',brand:'威刚',name:'万紫千红 16GB DDR4 3200 单条',price:179,cap:'16GB',type:'DDR4',speed:'3200MHz'},
+ {id:'ram-ddr4-8g',brand:'威刚',name:'万紫千红 8GB DDR4 2666',price:129,cap:'8GB',type:'DDR4',speed:'2666MHz'}
+],
+ssd:[
+ {id:'ssd-4tb-pcie5',brand:'三星',name:'990 PRO 4TB NVMe PCIe 5.0',price:2999,cap:'4TB',intf:'NVMe',read:'13000MB/s'},
+ {id:'ssd-4tb-nvme4',brand:'三星',name:'990 PRO 4TB NVMe PCIe 4.0',price:2299,cap:'4TB',intf:'NVMe',read:'7450MB/s'},
+ {id:'ssd-2tb-pcie5',brand:'致态',name:'TiPro9000 2TB NVMe PCIe 5.0',price:1399,cap:'2TB',intf:'NVMe',read:'12000MB/s'},
+ {id:'ssd-2tb-nvme4',brand:'三星',name:'990 PRO 2TB NVMe PCIe 4.0',price:1199,cap:'2TB',intf:'NVMe',read:'7450MB/s'},
+ {id:'ssd-2tb-nvme4-budget',brand:'致态',name:'TiPlus7100 2TB NVMe PCIe 4.0',price:799,cap:'2TB',intf:'NVMe',read:'7000MB/s'},
+ {id:'ssd-1tb-nvme4',brand:'致态',name:'TiPlus7100 1TB NVMe PCIe 4.0',price:499,cap:'1TB',intf:'NVMe',read:'7000MB/s'},
+ {id:'ssd-1tb-nvme4-wd',brand:'西部数据',name:'SN850X 1TB NVMe PCIe 4.0',price:549,cap:'1TB',intf:'NVMe',read:'7300MB/s'},
+ {id:'ssd-1tb-nvme3',brand:'铠侠',name:'RC20 1TB NVMe PCIe 3.0',price:349,cap:'1TB',intf:'NVMe',read:'2100MB/s'},
+ {id:'ssd-512gb-nvme3',brand:'铠侠',name:'RC20 500GB NVMe PCIe 3.0',price:249,cap:'500GB',intf:'NVMe',read:'2100MB/s'},
+ {id:'ssd-256gb-sata',brand:'金士顿',name:'A400 256GB SATA3',price:159,cap:'256GB',intf:'SATA',read:'500MB/s'},
+ {id:'ssd-1tb-sata',brand:'英睿达',name:'MX500 1TB SATA3',price:399,cap:'1TB',intf:'SATA',read:'560MB/s'},
+ {id:'ssd-2tb-sata',brand:'三星',name:'870 EVO 2TB SATA3',price:799,cap:'2TB',intf:'SATA',read:'560MB/s'}
+],
+hdd:[
+ {id:'hdd-1tb',brand:'希捷',name:'酷鱼 1TB 机械硬盘',price:279,cap:'1TB'},
+ {id:'hdd-2tb',brand:'东芝',name:'P300 2TB 机械硬盘',price:349,cap:'2TB'},
+ {id:'hdd-4tb',brand:'希捷',name:'酷鱼 4TB 机械硬盘',price:499,cap:'4TB'},
+ {id:'hdd-6tb',brand:'西部数据',name:'蓝盘 6TB 机械硬盘',price:749,cap:'6TB'},
+ {id:'hdd-8tb',brand:'西部数据',name:'紫盘 8TB 机械硬盘',price:999,cap:'8TB'},
+ {id:'hdd-12tb',brand:'希捷',name:'银河 12TB 企业盘',price:1599,cap:'12TB'}
+],
+psu:[
+ {id:'psu-300w',brand:'航嘉',name:'冷静王 300W',price:159,watt:300,rating:'80PLUS 白牌'},
+ {id:'psu-400w',brand:'航嘉',name:'JUMPER 400W',price:199,watt:400,rating:'80PLUS 白牌'},
+ {id:'psu-500w-bronze',brand:'长城',name:'HOPE 5000DS 500W',price:279,watt:500,rating:'80PLUS 铜牌'},
+ {id:'psu-550w-bronze',brand:'振华',name:'铜皇 550W',price:299,watt:550,rating:'80PLUS 铜牌'},
+ {id:'psu-650w-bronze',brand:'海韵',name:'CORE GX-650 650W',price:449,watt:650,rating:'80PLUS 金牌'},
+ {id:'psu-650w-gold',brand:'海韵',name:'FOCUS GX-650 650W',price:599,watt:650,rating:'80PLUS 金牌'},
+ {id:'psu-750w-gold',brand:'海盗船',name:'RM750e 750W',price:699,watt:750,rating:'80PLUS 金牌'},
+ {id:'psu-850w-gold',brand:'华硕',name:'TUF GAMING 850W',price:799,watt:850,rating:'80PLUS 金牌'},
+ {id:'psu-1000w-gold',brand:'振华',name:'LEADEX V 1000W',price:999,watt:1000,rating:'80PLUS 金牌'},
+ {id:'psu-1200w-platinum',brand:'海韵',name:'PRIME TX-1200 1200W 钛金',price:1999,watt:1200,rating:'80PLUS 钛金'},
+ {id:'psu-550w-sfx',brand:'海盗船',name:'SF600 600W SFX 金牌',price:799,watt:600,rating:'80PLUS 金牌'}
+],
+case:[
+ {id:'case-full-atx',brand:'联力',name:'包豪斯 O11 Dynamic EVO',price:1099,ff:['ATX','mATX','ITX'],maxgpu:420,maxcool:167},
+ {id:'case-full-atx-pro',brand:'追风者',name:'P500A 机箱',price:899,ff:['E-ATX','ATX','mATX','ITX'],maxgpu:435,maxcool:190},
+ {id:'case-mid-atx',brand:'先马',name:'平头哥 M2 电竞版',price:249,ff:['ATX','mATX','ITX'],maxgpu:320,maxcool:160},
+ {id:'case-mid-atx-airflow',brand:'九州风神',name:'魔方310 机箱',price:349,ff:['ATX','mATX','ITX'],maxgpu:360,maxcool:165},
+ {id:'case-matx-pro',brand:'利民',name:'C15 机箱',price:499,ff:['mATX','ITX'],maxgpu:315,maxcool:155},
+ {id:'case-matx-budget',brand:'航嘉',name:'GS400C 机箱',price:199,ff:['mATX','ITX'],maxgpu:300,maxcool:158},
+ {id:'case-compact',brand:'爱国者',name:'YOGO M2',price:199,ff:['mATX','ITX'],maxgpu:270,maxcool:150},
+ {id:'case-office',brand:'先马',name:'商英 商务机箱',price:129,ff:['mATX','ITX'],maxgpu:240,maxcool:140},
+ {id:'case-mini',brand:'乔思伯',name:'C2 ITX 小机箱',price:179,ff:['ITX'],maxgpu:220,maxcool:105},
+ {id:'case-itx-sff',brand:'银欣',name:'SG13B ITX 机箱',price:349,ff:['ITX'],maxgpu:260,maxcool:82},
+ {id:'case-itx-premium',brand:'联力',name:'A4-H2O ITX 机箱',price:799,ff:['ITX'],maxgpu:322,maxcool:70}
+],
+cooler:[
+ {id:'cooler-stock',brand:'原装',name:'CPU 原装散热器',price:0,height:95,sockets:['LGA1700','AM4','AM5'],type:'风冷'},
+ {id:'cooler-air-120',brand:'利民',name:'AX120 R SE 单塔风冷',price:79,height:148,sockets:['LGA1700','AM4','AM5'],type:'风冷'},
+ {id:'cooler-tower-120',brand:'利民',name:'PA120 SE 双塔风冷',price:159,height:155,sockets:['LGA1700','AM4','AM5'],type:'风冷'},
+ {id:'cooler-tower-120-pro',brand:'利民',name:'FS140 双塔风冷',price:249,height:158,sockets:['LGA1700','AM4','AM5'],type:'风冷'},
+ {id:'cooler-tower-240',brand:'猫头鹰',name:'NH-D15 双塔风冷',price:799,height:165,sockets:['LGA1700','AM4','AM5'],type:'风冷'},
+ {id:'cooler-aio-240',brand:'九州风神',name:'冰堡垒 240 水冷',price:399,height:27,sockets:['LGA1700','AM4','AM5'],type:'240水冷'},
+ {id:'cooler-aio-240-pro',brand:'海盗船',name:'H100i Elite 240水冷',price:699,height:27,sockets:['LGA1700','AM4','AM5'],type:'240水冷'},
+ {id:'cooler-aio-280',brand:'海盗船',name:'H115i Elite 280水冷',price:899,height:30,sockets:['LGA1700','AM4','AM5'],type:'280水冷'},
+ {id:'cooler-aio-360',brand:'华硕',name:'ROG 龙神360 水冷',price:1999,height:27,sockets:['LGA1700','AM4','AM5'],type:'360水冷'},
+ {id:'cooler-aio-360-economy',brand:'利民',name:'Frozen Magic 360 水冷',price:499,height:27,sockets:['LGA1700','AM4','AM5'],type:'360水冷'},
+ {id:'cooler-low-profile',brand:'利民',name:'AXP90-X47 下压式',price:109,height:47,sockets:['LGA1700','AM4','AM5'],type:'下压风冷'}
+],
+monitor:[
+ {id:'monitor-27-4k-144',brand:'飞利浦',name:'279M1RVE 27寸 4K 144Hz',price:3999,size:'27寸',res:'3840×2160',refresh:'144Hz',panel:'IPS'},
+ {id:'monitor-32-4k-60',brand:'戴尔',name:'U3223QE 32寸 4K 设计屏',price:4999,size:'32寸',res:'3840×2160',refresh:'60Hz',panel:'IPS Black'},
+ {id:'monitor-27-2k-240',brand:'华硕',name:'XG27AQMR 27寸 2K 260Hz',price:3299,size:'27寸',res:'2560×1440',refresh:'260Hz',panel:'Fast IPS'},
+ {id:'monitor-27-2k-144',brand:'LG',name:'27GP850 27寸 2K 165Hz NanoIPS',price:2299,size:'27寸',res:'2560×1440',refresh:'165Hz',panel:'Nano IPS'},
+ {id:'monitor-27-2k-75',brand:'AOC',name:'Q27P2C 27寸 2K 75Hz 办公屏',price:1299,size:'27寸',res:'2560×1440',refresh:'75Hz',panel:'IPS'},
+ {id:'monitor-24-1080-144',brand:'雷神',name:'LF25F144L 24.5寸 1080P 144Hz',price:899,size:'24.5寸',res:'1920×1080',refresh:'144Hz',panel:'Fast IPS'},
+ {id:'monitor-24-1080-75',brand:'AOC',name:'24B2XH 23.8寸 1080P 75Hz',price:699,size:'23.8寸',res:'1920×1080',refresh:'75Hz',panel:'IPS'},
+ {id:'monitor-24-1080-60',brand:'戴尔',name:'SE2422H 23.8寸 1080P 60Hz',price:849,size:'23.8寸',res:'1920×1080',refresh:'60Hz',panel:'VA'},
+ {id:'monitor-34-ultrawide',brand:'戴尔',name:'U3423WE 34寸 曲面带鱼屏',price:3299,size:'34寸',res:'3440×1440',refresh:'60Hz',panel:'IPS Black'},
+ {id:'monitor-49-superwide',brand:'三星',name:'S49CG954EC 49寸 OLED 带鱼屏',price:8999,size:'49寸',res:'5120×1440',refresh:'240Hz',panel:'QD-OLED'},
+ {id:'monitor-27-oled-144',brand:'LG',name:'27GS95QE 27寸 OLED 240Hz',price:5999,size:'27寸',res:'2560×1440',refresh:'240Hz',panel:'WOLED'}
+],
+keyboard_mouse:[
+ {id:'kbm-flagship',brand:'罗技',name:'G502 X PLUS + G915 TKL 电竞套装',price:1999,type:'机械键盘 · 红轴 · 无线游戏鼠标'},
+ {id:'kbm-gaming',brand:'罗技',name:'G502 + G913 电竞套装',price:1699,type:'机械键盘 · 红轴 · 游戏鼠标'},
+ {id:'kbm-gaming-budget',brand:'雷蛇',name:'蝰蛇V2 + 黑寡妇V3 套装',price:899,type:'机械键盘 · 绿轴 · 游戏鼠标'},
+ {id:'kbm-mech-entry',brand:'小米',name:'机械键盘红轴 + 游戏鼠标套装',price:399,type:'机械键盘 · 红轴 · 游戏鼠标'},
+ {id:'kbm-mac',brand:'苹果',name:'妙控键盘 + 妙控鼠标套装',price:1399,type:'薄膜键盘 · 多点触控鼠标'},
+ {id:'kbm-wireless',brand:'雷柏',name:'MT750S 无线蓝牙键鼠',price:399,type:'薄膜键盘 · 无线鼠标'},
+ {id:'kbm-office',brand:'双飞燕',name:'KK-5520 键鼠套装',price:89,type:'薄膜键盘 · 办公鼠标'},
+ {id:'kbm-lenovo-office',brand:'联想',name:'M120Pro 无线键鼠套装',price:129,type:'薄膜键盘 · 无线鼠标'}
+],
+laptop:[
+ {id:'laptop-rog-strix',brand:'华硕',name:'ROG 枪神8 Plus',price:17999,s:'i9-14900HX / RTX 4080 / 32GB / 1TB / 18寸 2.5K 240Hz / 2.8kg'},
+ {id:'laptop-lenovo-r9000p',brand:'联想',name:'拯救者 R9000P',price:9999,s:'R9-7945HX / RTX 4070 / 16GB / 1TB / 16寸 2.5K 240Hz / 2.55kg'},
+ {id:'laptop-hp-omen',brand:'惠普',name:'暗影精灵9',price:7499,s:'i7-13700HX / RTX 4060 / 16GB / 512GB / 16.1寸 2.5K 165Hz'},
+ {id:'laptop-mech-16k',brand:'机械革命',name:'极光X',price:5999,s:'i7-13700H / RTX 4060 / 16GB / 512GB / 16寸 2.5K 165Hz'},
+ {id:'laptop-mb-air15',brand:'苹果',name:'MacBook Air 15寸 M3',price:10999,s:'Apple M3 / 8GB / 256GB / 15.3寸 Liquid Retina / 1.51kg'},
+ {id:'laptop-mb-pro14',brand:'苹果',name:'MacBook Pro 14寸 M3 Pro',price:17999,s:'Apple M3 Pro / 18GB / 512GB / 14.2寸 Mini-LED / 1.61kg'},
+ {id:'laptop-xps15',brand:'戴尔',name:'XPS 15',price:12999,s:'i7-13700H / RTX 4050 / 16GB / 512GB / 15.6寸 OLED 3.5K'},
+ {id:'laptop-huawei-matebook',brand:'华为',name:'MateBook X Pro',price:9999,s:'i7-1360P / 核显 / 16GB / 1TB / 14.2寸 3.1K 触控 / 1.26kg'},
+ {id:'laptop-xiaomi-book',brand:'小米',name:'RedmiBook Pro 15',price:5499,s:'i5-13500H / 核显 / 16GB / 512GB / 15.6寸 3.2K 90Hz'},
+ {id:'laptop-lenovo-xiaoxin',brand:'联想',name:'小新Pro14',price:5299,s:'i5-13500H / 核显 / 16GB / 1TB / 14寸 2.8K 120Hz'},
+ {id:'laptop-honor-magicbook',brand:'荣耀',name:'MagicBook 14',price:4499,s:'R7-7840HS / Radeon 780M / 16GB / 512GB / 14寸 2.5K 120Hz'},
+ {id:'laptop-lenovo-s14',brand:'联想',name:'扬天 S14 入门本',price:3299,s:'R5-7535U / Radeon 610M / 16GB / 512GB / 14寸 1080P'}
+],
+phone:[
+ {id:'phone-iphone-15pm',brand:'苹果',name:'iPhone 15 Pro Max 256GB',price:9999,s:'A17 Pro / 6.7寸 120Hz / 4800万三摄 5倍光变 / 4422mAh'},
+ {id:'phone-iphone-15pro',brand:'苹果',name:'iPhone 15 Pro 256GB',price:8999,s:'A17 Pro / 6.1寸 120Hz / 4800万三摄 / 3274mAh'},
+ {id:'phone-samsung-s24u',brand:'三星',name:'Galaxy S24 Ultra 512GB',price:11999,s:'骁龙8 Gen3 / 6.8寸 120Hz / 2亿五摄 5倍光变 / 5000mAh'},
+ {id:'phone-huawei-mate60p',brand:'华为',name:'Mate 60 Pro 512GB',price:6999,s:'麒麟9000S / 6.82寸 120Hz / 4800万三摄 / 5000mAh'},
+ {id:'phone-xiaomi-14u',brand:'小米',name:'Xiaomi 14 Ultra 512GB',price:6499,s:'骁龙8 Gen3 / 6.73寸 120Hz / 5000万徕卡四摄 / 5300mAh'},
+ {id:'phone-oppo-findx7',brand:'OPPO',name:'Find X7 Ultra 256GB',price:5999,s:'骁龙8 Gen3 / 6.82寸 120Hz / 5000万双潜望四摄 / 5000mAh'},
+ {id:'phone-vivo-x100p',brand:'vivo',name:'X100 Pro 256GB',price:4999,s:'天玑9300 / 6.78寸 120Hz / 5000万蔡司三摄 / 5400mAh'},
+ {id:'phone-oneplus-12',brand:'一加',name:'OnePlus 12 256GB',price:4299,s:'骁龙8 Gen3 / 6.82寸 120Hz / 5000万三摄 / 5400mAh'},
+ {id:'phone-honor-magic6',brand:'荣耀',name:'Magic6 256GB',price:3999,s:'骁龙8 Gen2 / 6.78寸 120Hz / 5000万三摄 / 5600mAh'},
+ {id:'phone-xiaomi-k70',brand:'Redmi',name:'K70 Pro 256GB',price:3299,s:'骁龙8 Gen3 / 6.67寸 120Hz / 5000万三摄 / 5000mAh'},
+ {id:'phone-redmi-note13',brand:'Redmi',name:'Note 13 Pro 256GB',price:1699,s:'骁龙7s Gen2 / 6.67寸 120Hz / 2亿三摄 / 5100mAh'},
+ {id:'phone-realme-gt5',brand:'realme',name:'GT Neo5 SE 256GB',price:1999,s:'骁龙7+ Gen2 / 6.74寸 144Hz / 5000万三摄 / 5500mAh'}
+],
+tablet:[
+ {id:'tablet-ipad-pro12',brand:'苹果',name:'iPad Pro 12.9寸 M2 256GB',price:9299,s:'M2 / 12.9寸 Mini-LED 120Hz / 256GB / 约10小时'},
+ {id:'tablet-ipad-air',brand:'苹果',name:'iPad Air 11寸 M2 128GB',price:5299,s:'M2 / 11寸 120Hz / 128GB / 约10小时'},
+ {id:'tablet-ipad-10',brand:'苹果',name:'iPad 10代 64GB',price:2999,s:'A14 Bionic / 10.9寸 / 64GB / 约10小时'},
+ {id:'tablet-matepad-pro',brand:'华为',name:'MatePad Pro 13.2寸 256GB',price:5499,s:'麒麟9000S / 13.2寸 OLED 120Hz / 256GB / 10100mAh'},
+ {id:'tablet-matepad-air',brand:'华为',name:'MatePad Air 12寸 256GB',price:3299,s:'骁龙888 / 12寸 144Hz / 256GB / 8300mAh'},
+ {id:'tablet-xiaomi-pad6s',brand:'小米',name:'Xiaomi Pad 6S Pro 12.4寸 256GB',price:3599,s:'骁龙8 Gen2 / 12.4寸 120Hz / 256GB / 10000mAh'},
+ {id:'tablet-xiaomi-pad6',brand:'小米',name:'Pad 6 11寸 256GB',price:2299,s:'骁龙870 / 11寸 144Hz / 256GB / 8840mAh'},
+ {id:'tablet-oppo-pad2',brand:'OPPO',name:'Pad 2 11.6寸 256GB',price:2899,s:'天玑9000 / 11.6寸 144Hz / 256GB / 9510mAh'},
+ {id:'tablet-lenovo-xiaoxin',brand:'联想',name:'小新Pad Pro 12.7寸 256GB',price:2499,s:'骁龙870 / 12.7寸 144Hz / 256GB / 10200mAh'},
+ {id:'tablet-honor-pad9',brand:'荣耀',name:'Pad 9 12.1寸 256GB',price:1699,s:'骁龙6 Gen1 / 12.1寸 120Hz / 256GB / 8300mAh'}
+],
+smartwatch:[
+ {id:'watch-ultra2',brand:'苹果',name:'Apple Watch Ultra 2',price:6499,s:'49mm / 双频GPS 深潜100米 / 约36小时'},
+ {id:'watch-s9',brand:'苹果',name:'Apple Watch Series 9 45mm',price:3199,s:'45mm / 心电 血氧 摔落检测 / 约18小时'},
+ {id:'watch-huawei-gt4',brand:'华为',name:'WATCH GT 4 46mm',price:1688,s:'46mm / 心率血氧 睡眠 NFC / 约14天'},
+ {id:'watch-huawei-watch4',brand:'华为',name:'WATCH 4 Pro',price:3499,s:'48mm / 血糖监测 eSIM通话 / 约4.5天'},
+ {id:'watch-xiaomi-watch-s3',brand:'小米',name:'Watch S3',price:999,s:'1.43寸 / 150+运动 血氧 心率 / 约15天'},
+ {id:'watch-oppo-watch4',brand:'OPPO',name:'Watch 4 Pro',price:2199,s:'1.91寸 / eSIM通话 心率血氧 / 约5天'},
+ {id:'watch-vivo-watch3',brand:'vivo',name:'Watch 3',price:1299,s:'1.43寸 / 心率血氧 100+运动 / 约16天'},
+ {id:'watch-samsung-watch6',brand:'三星',name:'Galaxy Watch6 Classic 47mm',price:2699,s:'47mm / 心电 血压 eSIM / 约75小时'},
+ {id:'watch-honor-watch5',brand:'荣耀',name:'Watch 5 Pro',price:1599,s:'1.5寸 / 心率血氧 100+运动 / 约14天'},
+ {id:'watch-amazfit-bip5',brand:'Amazfit',name:'华米 Bip 5',price:599,s:'1.91寸 / 心率血氧 120+运动 / 约30天'}
+]
+};
+
+/* =====================================================
+   通用工具
+===================================================== */
+const $ = s => document.querySelector(s);
+function fmt(n){return Math.round(n).toLocaleString("zh-CN");}
+function nowTime(){const d=new Date();return [d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,"0")).join(":");}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function toast(msg){
+  let t=document.getElementById("toast");t.textContent=msg;t.style.opacity="1";
+  clearTimeout(t._tm);t._tm=setTimeout(()=>{t.style.opacity="0";},1600);
+}
+
+/* =====================================================
+   SVG 图标
+===================================================== */
+const I = {
+grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
+tablet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 17h.01"/></svg>',
+laptop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg>',
+watch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><path d="M9 3h6M9 21h6"/></svg>',
+tv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>',
+cpu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+gpu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><rect x="8" y="9" width="8" height="6" rx="1"/></svg>',
+mb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
+ram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h.01M15 8h.01M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg>',
+ssd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="10" rx="2"/><path d="M7 15v4M12 15v4M17 15v4M7 10h.01M10 10h.01M13 10h.01"/></svg>',
+hdd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><circle cx="7" cy="10" r="1.2" fill="currentColor"/><circle cx="11" cy="10" r="1.2" fill="currentColor"/><path d="M6 20h12M3 16v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/></svg>',
+psu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>',
+case:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h6M3 15h6"/></svg>',
+cooler:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+monitor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+kb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 11h.01M10 11h.01M13 11h.01M16 11h.01M8 14h8"/></svg>'
+};
+
+/* =====================================================
+   视图切换
+===================================================== */
+function switchView(v){
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="view-"+v));
+  document.querySelectorAll(".ntab").forEach(x=>x.classList.toggle("on",x.getAttribute("data-view")===v));
+  if(v==="diy"){ if(!diy._inited){diy._inited=true;buildDiyCats();renderDiyPicker("cpu");} renderDiy(); }
+}
+document.querySelectorAll(".ntab").forEach(el=>el.addEventListener("click",()=>switchView(el.getAttribute("data-view"))));
+
+/* =====================================================
+   智能推荐 · 价格刷新
+===================================================== */
+const RSTATE = {
+  products: RAW.map(p=>Object.assign({},p,{cur:p.price,delta:0,tick:0})),
+  autoInterval:25, cat:"全部"
+};
+function refreshPrices(manual){
+  RSTATE.products.forEach(p=>{
+    const base=p.price, swing=base*0.02*(Math.random()*2-1)+(Math.random()<0.35?base*0.005*(Math.random()*2-1):0);
+    let nc=p.cur+swing, lo=base*0.965, hi=base*1.035;
+    if(nc<lo)nc=lo; if(nc>hi)nc=hi;
+    p.delta=nc-p.cur; p.cur=nc; p.tick=manual?2:1;
+  });
+  $("#lastTime").textContent=nowTime();
+  renderPrices();
+  if(manual) toast("价格已手动刷新");
+}
+function renderPrices(){
+  document.querySelectorAll("[data-price]").forEach(el=>{
+    const p=RSTATE.products.find(x=>x.id===el.getAttribute("data-price")); if(!p)return;
+    const cur=el.querySelector(".price"),dl=el.querySelector(".delta");
+    if(cur)cur.innerHTML="¥"+fmt(p.cur)+"<small> 元</small>";
+    if(dl){const a=Math.abs(p.delta);dl.className="delta "+(a<1?"flat":(p.delta>0?"up":"down"));dl.textContent=a<1?"—":(p.delta>0?"▲ +":"▼ ")+fmt(a)+" 元";}
+  });
+  RSTATE.products.forEach(p=>{
+    if(p.tick>0){const c=document.querySelector('[data-card="'+p.id+'"]');if(c){c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");}p.tick--;}
+  });
+}
+
+/* =====================================================
+   智能推荐 · 卡片渲染
+===================================================== */
+function cardHTML(p, matchedTags){
+  const a=Math.abs(p.delta), dcls="delta "+(a<1?"flat":(p.delta>0?"up":"down"));
+  const dtext=a<1?"—":(p.delta>0?"▲ +":"▼ ")+fmt(a)+" 元";
+  let reason=esc(p.why);
+  if(matchedTags&&matchedTags.length)reason="匹配：<b>"+matchedTags.map(esc).join("</b>、<b>")+"</b><br>"+esc(p.why);
+  return '<article class="card" data-card="'+p.id+'">'
+    +'<div class="imgbox"><img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy">'
+    +'<span class="catbadge">'+esc(p.cat)+'</span>'
+    +(matchedTags?'<span class="match">'+Math.round(p.score)+'% 匹配</span>':'')
+    +'</div><div class="body">'
+    +'<span class="brand">'+esc(p.brand)+'</span><div class="name">'+esc(p.name)+'</div>'
+    +'<div class="reason">'+reason+'</div>'
+    +'<div class="specs">'+p.specs.map(s=>'<span class="spec">'+esc(s)+'</span>').join('')+'</div>'
+    +'<div class="foot" data-price="'+p.id+'"><span class="price">¥'+fmt(p.cur)+'<small> 元</small></span>'
+    +'<span class="'+dcls+'">'+dtext+'</span><span class="tick">参考价</span></div></div></article>';
+}
+
+/* =====================================================
+   智能推荐 · 推荐引擎
+===================================================== */
+function parseBudget(q){
+  const qq=q.replace(/\b(?:4k|8k|2k|16k|2160|1080|1440|720)p?\b/gi," ");
+  let m=qq.match(/(\d+(?:\.\d+)?)\s*(万|w|k|千)?/i); if(!m)return null;
+  let v=parseFloat(m[1]); const u=(m[2]||"").toLowerCase();
+  if(u==="万")v*=10000; else if(u==="k"||u==="千")v*=1000;
+  if(v<500)return null; return v;
+}
+function detectCat(q){
+  const map=[["手机","手机"],["平板","平板"],["笔记本","笔记本","电脑","本本","laptop"],["手表","手表","穿戴","watch"],["电视","电视","大屏","tv"]];
+  for(const c of map){for(let i=1;i<c.length;i++){if(q.includes(c[i]))return c[0];}} return null;
+}
+function recommend(qRaw){
+  const q=qRaw.toLowerCase().replace(/[，。,.！!？?、\s]/g," ");
+  const budget=parseBudget(q), cat=detectCat(q);
+  let pool=RSTATE.products; if(cat)pool=pool.filter(p=>p.cat===cat);
+  let scored=pool.map(p=>{
+    let s=0; const hits=[];
+    [p.name.toLowerCase(),p.brand.toLowerCase(),...p.tags].forEach(t=>{if(t.length>=2&&q.includes(t)){s+=12;if(p.tags.includes(t)&&!hits.includes(t))hits.push(t);}});
+    if(q.includes(p.brand.toLowerCase()))s+=8;
+    if(budget){if(p.price<=budget){s+=14;s+=Math.max(0,10*(1-Math.abs(budget-p.price)/budget));}else{s-=30*((p.price-budget)/budget);}} else s+=2;
+    p.score=s; return {p,s,hits};
+  });
+  scored.sort((a,b)=>b.s-a.s);
+  const top=scored.slice(0,4).map(x=>Object.assign({},x.p,{score:Math.min(99,Math.max(45,Math.round(45+x.s*1.2))),hits:x.hits}));
+  return {top,budget,cat};
+}
+function renderResults(q){
+  if(!q||!q.trim()){
+    $("#resHead").style.display="none";$("#scanline").style.display="none";
+    $("#results").innerHTML='<div class="empty"><b>输入你的需求开始匹配</b>试试上方的快捷需求，或描述预算、用途、偏好</div>';
+    return;
+  }
+  const {top,budget,cat}=recommend(q);
+  $("#resHead").style.display="flex";$("#scanline").style.display="block";
+  let title="为你推荐"; if(cat)title=cat+" · 为你推荐"; if(budget)title+="（预算 ≤ ¥"+fmt(budget)+"）";
+  $("#resTitle").textContent=title;$("#resSub").textContent=top.length+" 款匹配 · "+nowTime();
+  $("#results").innerHTML=top.length?top.map(x=>cardHTML(x,x.hits)).join('')
+    :'<div class="empty"><b>未找到完全匹配</b>已为你展示该品类全部产品，可尝试调整关键词或预算</div>';
+  requestAnimationFrame(renderPrices);
+}
+function renderCatalog(cat){
+  const list=cat==="全部"?RSTATE.products:RSTATE.products.filter(p=>p.cat===cat);
+  $("#catCnt").textContent="共 "+list.length+" 款";
+  $("#catalog").innerHTML=list.map(p=>cardHTML(p)).join('');
+  document.querySelectorAll(".cat").forEach(c=>c.classList.toggle("on",c.getAttribute("data-cat")===cat));
+  requestAnimationFrame(renderPrices);
+}
+function buildCats(){
+  $("#cats").innerHTML=CATS.map(c=>'<div class="cat" data-cat="'+c.key+'">'+I[c.icon]+'<span>'+c.label+'</span></div>').join('');
+  document.querySelectorAll(".cat").forEach(el=>el.addEventListener("click",()=>{RSTATE.cat=el.getAttribute("data-cat");renderCatalog(RSTATE.cat);}));
+}
+function buildChips(){
+  $("#chips").innerHTML=CHIPS.map(c=>'<span class="chip">'+esc(c)+'</span>').join('');
+  document.querySelectorAll(".chip").forEach(el=>el.addEventListener("click",()=>{$("#q").value=el.textContent;renderResults($("#q").value);}));
+}
+$("#goBtn").addEventListener("click",()=>renderResults($("#q").value));
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")renderResults($("#q").value);});
+$("#refreshBtn").addEventListener("click",()=>refreshPrices(true));
+
+/* =====================================================
+   DIY 装机 · 规格描述
+===================================================== */
+function diySpec(cat,it){
+  switch(cat){
+    case'cpu':return it.cores+"核"+it.threads+"线程 / 睿频"+it.boost+"GHz / TDP "+it.tdp+"W / "+it.socket;
+    case'gpu':return it.vram+(it.len?" / "+it.len+"mm":"")+(it.tdp?" / "+it.tdp+"W":"");
+    case'motherboard':return it.socket+" / "+it.ff+" / "+it.ramType+" / M.2×"+it.m2;
+    case'ram':return it.cap+" / "+it.type+" / "+it.speed;
+    case'ssd':return it.cap+" / "+(it.intf==="NVMe"?"NVMe":"SATA")+" / "+it.read;
+    case'hdd':return it.cap+" / SATA 机械盘";
+    case'psu':return it.watt+"W / "+it.rating;
+    case'case':return "支持 "+it.ff.join("/")+" / 显卡限长"+it.maxgpu+"mm / 散热限高"+it.maxcool+"mm";
+    case'cooler':return it.type+" / "+it.height+"mm / 支持 "+it.sockets.join("/");
+    case'monitor':return it.size+" / "+it.res+" / "+it.refresh+" / "+it.panel;
+    case'keyboard_mouse':return it.type;
+    default:return it.s||"";
+  }
+}
+
+/* =====================================================
+   DIY 装机 · 状态与渲染
+===================================================== */
+const diy={ sel:{}, curCat:"cpu", _inited:false };
+const DIY_ORDER=['cpu','gpu','motherboard','ram','ssd','hdd','psu','case','cooler','monitor','keyboard_mouse','laptop','phone','tablet','smartwatch'];
+
+function buildDiyCats(){
+  const html=[]; let lastGroup="";
+  DIYCATS.forEach(c=>{
+    if(c.group!==lastGroup){html.push('<div class="group-label">'+esc(c.group)+'</div>');lastGroup=c.group;}
+    html.push('<div class="diy-cat" data-cat="'+c.key+'">'+I[c.icon]+'<span>'+c.label+'</span></div>');
+  });
+  $("#pickerTitle").textContent="选择配件";
+  // 渲染在 picker 前：类别放入 DIY 主列顶部
+  const ph=document.querySelector(".picker"); 
+  document.querySelector(".diy-cats")||(function(){const cats=document.createElement("div");cats.className="diy-cats";ph.parentNode.insertBefore(cats,ph);window._diycats=cats;})();
+  window._diycats.innerHTML=html.join("");
+  window._diycats.querySelectorAll(".diy-cat").forEach(el=>el.addEventListener("click",()=>{diy.curCat=el.getAttribute("data-cat");renderDiyPicker(diy.curCat);}));
+}
+function renderDiyPicker(cat){
+  const meta=DIYCATS.find(c=>c.key===cat);
+  $("#pickerTitle").textContent=(meta?meta.label:"配件")+" · 选配";
+  window._diycats.querySelectorAll(".diy-cat").forEach(el=>el.classList.toggle("on",el.getAttribute("data-cat")===cat));
+  const list=DIY[cat]||[];
+  $("#pickerCount").textContent=list.length+" 款可选";
+  $("#itemList").innerHTML=list.map(it=>{
+    const sel=diy.sel[cat]&&diy.sel[cat].id===it.id;
+    return '<div class="item'+(sel?" sel":"")+'" data-id="'+it.id+'">'
+      +'<div class="im">'+I[meta.icon]+'</div>'
+      +'<div class="meta"><div class="mname"><span class="br">'+esc(it.brand)+'</span>'+esc(it.name)+'</div>'
+      +'<div class="mspec">'+esc(diySpec(cat,it))+'</div></div>'
+      +(it.price===0?'<span class="selfree">免费</span>':'<span class="iprice">¥'+fmt(it.price)+'</span>')
+      +'<span class="pick btn ghost sm'+(sel?"":" off")+'">'+(sel?"已选":"选择")+'</span>'
+      +'</div>';
+  }).join('');
+  $("#itemList").querySelectorAll(".item").forEach(el=>el.addEventListener("click",()=>{
+    const id=el.getAttribute("data-id");
+    if(diy.sel[cat]&&diy.sel[cat].id===id){delete diy.sel[cat];}else{diy.sel[cat]=DIY[cat].find(x=>x.id===id);}
+    renderDiyPicker(cat); renderDiy();
+  }));
+}
+function renderDiy(){
+  const order=DIY_ORDER.filter(c=>diy.sel[c]);
+  $("#cfgCnt").textContent=order.length+" 项已选";
+  $("#cfgList").innerHTML=order.length?order.map(c=>{
+    const it=diy.sel[c], meta=DIYCATS.find(x=>x.key===c);
+    return '<div class="crow"><span class="cname"><span class="cat">'+esc(meta.label)+'</span>'+esc(it.name)+'</span>'
+      +'<span class="cprice">'+(it.price===0?"¥0":"¥"+fmt(it.price))+'</span>'
+      +'<button class="x" data-cat="'+c+'" data-id="'+it.id+'">×</button></div>';
+  }).join(''):'<div class="empty" style="border:none;padding:18px;font-size:12.5px"><b>尚未选择配件</b>从左侧挑选开始装机</div>';
+  const total=order.reduce((s,c)=>s+diy.sel[c].price,0);
+  $("#totalPrice").textContent="¥"+fmt(total);
+  $("#cfgList").querySelectorAll(".x").forEach(btn=>btn.addEventListener("click",e=>{
+    e.stopPropagation(); const c=btn.getAttribute("data-cat"); delete diy.sel[c];
+    renderDiyPicker(diy.curCat); renderDiy();
+  }));
+  renderCompat();
+}
+$("#clearBtn").addEventListener("click",()=>{diy.sel={};renderDiyPicker(diy.curCat);renderDiy();toast("已清空配置");});
+$("#copyBtn").addEventListener("click",()=>{
+  const order=DIY_ORDER.filter(c=>diy.sel[c]);
+  const lines=["=== DIY 装机配置单 ===","价格更新日期: "+nowTime(),""];
+  let t=0; order.forEach((c,i)=>{const it=diy.sel[c];const m=DIYCATS.find(x=>x.key===c);t+=it.price;
+    lines.push((i+1)+". ["+m.label+"] "+it.brand+" "+it.name+" — "+(it.price===0?"¥0":"¥"+fmt(it.price)));
+    lines.push("   "+diySpec(c,it));});
+  lines.push("","总价: ¥"+fmt(t),"","=== 兼容性检测 ===");
+  const sum=getCompatSummary();
+  lines.push(sum.overall==="pass"?"全部通过":(sum.overall==="warning"?"有警告，建议优化":"存在冲突，请调整"));
+  lines.push("生成时间: "+nowTime());
+  const txt=lines.join("\n");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast("配置单已复制"),()=>toast("复制失败，请手动复制"));}
+  else{toast("复制失败");}
+});
+
+/* =====================================================
+   DIY 装机 · 兼容性检测（8 项）
+===================================================== */
+function ck(cond,passMsg,failMsg,sug){return {st:cond?'pass':'fail',msg:cond?passMsg:failMsg,sug:sug};}
+function runCompat(){
+  const c=diy.sel, res=[];
+  // 1 CPU插槽
+  if(!c.cpu||!c.motherboard)res.push({label:'CPU 插槽兼容性',st:'unk',msg:'请先选择 CPU 和主板'});
+  else{const ok=c.cpu.socket===c.motherboard.socket;
+    res.push({label:'CPU 插槽兼容性',st:ok?'pass':'fail',msg:ok?('CPU('+c.cpu.socket+') 与主板('+c.motherboard.socket+') 匹配'):('CPU 插槽('+c.cpu.socket+') 与主板('+c.motherboard.socket+') 不匹配'),sug:ok?'':'请更换为主板 '+c.cpu.socket+' 或换 CPU'});}
+  // 2 内存代数
+  if(!c.ram||!c.motherboard)res.push({label:'内存代数兼容性',st:'unk',msg:'请先选择内存和主板'});
+  else{const ok=c.ram.type===c.motherboard.ramType;
+    res.push({label:'内存代数兼容性',st:ok?'pass':'fail',msg:ok?('内存('+c.ram.type+') 与主板('+c.motherboard.ramType+') 匹配'):('内存类型('+c.ram.type+') 与主板支持('+c.motherboard.ramType+') 不匹配'),sug:ok?'':'请更换为 '+c.motherboard.ramType+' 内存'});}
+  // 3 电源功率
+  if(!c.psu)res.push({label:'电源功率充足性',st:'unk',msg:'请先选择电源'});
+  else{const et=(c.cpu?c.cpu.tdp:0)+(c.gpu?c.gpu.tdp:0)+100, rec=Math.ceil(et*1.2), w=c.psu.watt;
+    if(et===100)res.push({label:'电源功率充足性',st:'unk',msg:'请先选择 CPU 和显卡以计算功耗'});
+    else if(w<et)res.push({label:'电源功率充足性',st:'fail',msg:'电源('+w+'W) 不足以带动预估功耗(约'+et+'W)',sug:'建议选至少 '+rec+'W 电源（留 20% 余量）'});
+    else if(w<rec)res.push({label:'电源功率充足性',st:'warn',msg:'电源('+w+'W) 够用但余量不足，预估功耗约'+et+'W',sug:'建议选 '+rec+'W 以上电源'}); 
+    else res.push({label:'电源功率充足性',st:'pass',msg:'电源('+w+'W) 充足，预估整机功耗约'+et+'W'});}
+  // 4 主板板型
+  if(!c.motherboard||!c.case)res.push({label:'主板板型兼容性',st:'unk',msg:'请先选择主板和机箱'});
+  else{const ok=c.case.ff.includes(c.motherboard.ff);
+    res.push({label:'主板板型兼容性',st:ok?'pass':'fail',msg:ok?('主板('+c.motherboard.ff+') 与机箱支持('+c.case.ff.join('/')+') 匹配'):('主板板型('+c.motherboard.ff+') 机箱不支持，仅支持 '+c.case.ff.join('/')),sug:ok?'':'请更换更大机箱或更小主板'});}
+  // 5 显卡长度
+  if(!c.gpu||!c.case)res.push({label:'显卡长度兼容性',st:'unk',msg:'请先选择显卡和机箱'});
+  else if(!c.gpu.len||c.gpu.len===0)res.push({label:'显卡长度兼容性',st:'pass',msg:'使用核显，无需考虑显卡长度'});
+  else{const ok=c.gpu.len<=c.case.maxgpu;
+    res.push({label:'显卡长度兼容性',st:ok?'pass':'fail',msg:ok?('显卡('+c.gpu.len+'mm) 小于机箱限长('+c.case.maxgpu+'mm)'):('显卡('+c.gpu.len+'mm) 超过机箱限长('+c.case.maxgpu+'mm)'),sug:ok?'':'请更换更长限长机箱或更短显卡'});}
+  // 6 散热器高度
+  if(!c.cooler||!c.case)res.push({label:'散热器高度兼容性',st:'unk',msg:'请先选择散热器和机箱'});
+  else if(String(c.cooler.type).includes('水冷'))res.push({label:'散热器高度兼容性',st:'pass',msg:c.cooler.type+' 不受机箱限高约束（需确认冷排安装位）'});
+  else{const ok=c.cooler.height<=c.case.maxcool;
+    res.push({label:'散热器高度兼容性',st:ok?'pass':'fail',msg:ok?('散热器高度('+c.cooler.height+'mm) 小于机箱限高('+c.case.maxcool+'mm)'):('散热器高度('+c.cooler.height+'mm) 超过机箱限高('+c.case.maxcool+'mm)'),sug:ok?'':'请更换更高限高机箱或更矮散热器'});}
+  // 7 散热器插槽
+  if(!c.cooler||!c.cpu)res.push({label:'散热器插槽兼容性',st:'unk',msg:'请先选择散热器和 CPU'});
+  else{const ok=c.cooler.sockets.includes(c.cpu.socket);
+    res.push({label:'散热器插槽兼容性',st:ok?'pass':'fail',msg:ok?('散热器支持 '+c.cpu.socket+' 插槽'):('散热器不支持 '+c.cpu.socket+'（仅支持 '+c.cooler.sockets.join('/')+'）'),sug:ok?'':'请更换支持该 CPU 插槽的散热器'});}
+  // 8 SSD 接口
+  if(!c.ssd||!c.motherboard)res.push({label:'硬盘接口兼容性',st:'unk',msg:'请先选择固态硬盘和主板'});
+  else{const nv=c.ssd.intf==='NVMe';
+    if(nv){const ok=c.motherboard.m2>0;
+      res.push({label:'硬盘接口兼容性',st:ok?'pass':'fail',msg:ok?('主板提供 '+c.motherboard.m2+' 个 M.2 插槽，支持 NVMe SSD'):'主板没有 M.2 插槽，无法使用 NVMe SSD',sug:ok?'':'请更换 SATA SSD 或带 M.2 插槽的主板'});
+    }else res.push({label:'硬盘接口兼容性',st:'pass',msg:'SATA 接口 SSD，主板通用兼容'});}
+  return res;
+}
+function renderCompat(){
+  const res=runCompat();
+  let fail=0,warn=0,pass=0;
+  res.forEach(r=>{if(r.st==='fail')fail++;else if(r.st==='warn')warn++;else if(r.st==='pass')pass++;});
+  let overall=fail>0?'fail':(warn>0?'warn':(pass>0?'pass':'unk'));
+  const SVG={
+    pass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+    warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 6v8M12 17.5h.01"/><circle cx="12" cy="12" r="9"/></svg>',
+    fail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    unk:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
+  };
+  const msgMap={pass:'通过',warn:'警告',fail:'冲突',unk:'等待检测'};
+  const overallMsg=fail>0?'存在冲突':(warn>0?'有警告，建议优化':(pass>0?'全部通过':'待检测'));
+  $("#compatBody").innerHTML=
+    '<div class="cstat"><span class="pill '+overall+'">'+msgMap[overall]+' · '+overallMsg+'</span>'
+    +'<span class="counts"><i class="ok">通过 '+pass+'</i><i class="wd">警告 '+warn+'</i><i class="fl">冲突 '+fail+'</i></span></div>'
+    +res.map(r=>'<div class="cov"><span class="cs '+r.st+'">'+SVG[r.st]+'</span>'
+      +'<div class="cm"><div class="tt">'+r.label+'</div>'
+      +'<div class="mm '+(r.st==='pass'?'ok':(r.st==='fail'?'bad':(r.st==='warn'?'warn':'')))+'">'+esc(r.msg)
+      +(r.sug?'<br>建议：'+esc(r.sug):'')+'</div></div></div>').join('');
+}
+function getCompatSummary(){const res=runCompat();let f=0,w=0,p=0;res.forEach(r=>{if(r.st==='fail')f++;else if(r.st==='warn')w++;else if(r.st==='pass')p++;});return{overall:f>0?'fail':(w>0?'warning':(p>0?'pass':'unknown')),failCount:f,warnCount:w,passCount:p};}
+
+/* =====================================================
+   启动
+===================================================== */
+buildCats(); buildChips();
+renderCatalog("全部");
+$("#lastTime").textContent=nowTime();
+$("#intervalTxt").textContent=RSTATE.autoInterval;
+refreshPrices();
+setInterval(()=>refreshPrices(false),RSTATE.autoInterval*1000);
+switchView("rec");
+</script>
+</body>
+</html>
