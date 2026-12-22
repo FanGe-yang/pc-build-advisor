@@ -12,6 +12,9 @@
 |---|---|
 | 在线版（豆包网页） | https://4kxyte76rm9k9.doubao.link/app/app_17mffngk0gs |
 | 本地版 | 下载 `index.html`，用浏览器打开即可，单文件、无构建、无依赖 |
+| 安卓版 | 下载 `pc-build-advisor-v1.0.0.apk` 安装（Android 5.0+，约 65 KB） |
+
+APK 信息：包名 `com.dongfang.pcbuild`，应用名「智选装机」，版本 v1.0.0，仅申请网络权限（加载产品图片需要）。
 
 ---
 
